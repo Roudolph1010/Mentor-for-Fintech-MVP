@@ -1,16 +1,28 @@
 # DocFlow Report Builder
 
-> This repository is a generic proof-of-concept built to demonstrate structured form entry, reusable reference data, summary generation, and .docx export for internal reporting workflows.
+A form-driven report builder with structured section entry, equipment reference data, live summary, and .docx export — built with Next.js and TypeScript.
 
-This is a generic proposal demo, not a production application.
+---
+
+## Screenshots
+
+**Step 1 — Report Details**
+![Report Details](public/screenshot-step1-report-details.png)
+
+**Step 3 — Fill Sections with Equipment Autofill**
+![Fill Sections](public/screenshot-step3-fill-sections.png)
+
+**Step 4 — Summary & Export**
+![Summary and Export](public/screenshot-step4-summary-export.png)
+
+**Exported .docx Output**
+![Exported Document](public/screenshot-docx-output.png)
 
 ---
 
 ## What This Is
 
-DocFlow Report Builder is a small web app POC that demonstrates the core workflow of a form-driven report builder with .docx export. It is intentionally scoped to show capability, not to serve as a finished product.
-
-Use it as a starting point when proposing internal reporting tools to clients or stakeholders.
+DocFlow Report Builder lets users build structured inspection reports through a guided step-by-step flow. Users select which sections to include, fill in typed fields, pick equipment from a reference list, review a live summary, and download a formatted .docx file — all in the browser with no backend required.
 
 ---
 
@@ -31,26 +43,21 @@ No database. No authentication. All data is in-memory.
 ## Features
 
 - **Report setup** — Enter title, project name, client name, and date
-- **Section selection** — Choose which inspection sections to include (Visual Inspection, Distribution Test, Seal Check)
+- **Section selection** — Choose which sections to include: Visual Inspection, Distribution Test, Seal Check
 - **Structured forms** — Text, number, select, checkbox, textarea, and read-only boilerplate fields per section
 - **Conditional fields** — Extra fields appear based on selected values (e.g. review notes when result is "Needs Review")
-- **Equipment autofill** — Select from a mock equipment list to auto-populate instrument details
-- **Live summary table** — Updates in real time as you fill in the form
-- **.docx export** — Downloads a fully structured Word document with all entered data, equipment info, boilerplate, and a summary table
+- **Equipment autofill** — Select from a reference equipment list to auto-populate instrument details
+- **Live summary table** — Updates in real time as sections are filled in
+- **.docx export** — Downloads a fully structured Word document with all field values, equipment info, boilerplate text, and a summary table
 
 ---
 
 ## Run Locally
 
 ```bash
-# Clone the repo
 git clone <repo-url>
 cd docflow-report-builder
-
-# Install dependencies
 npm install
-
-# Start the dev server
 npm run dev
 ```
 
@@ -60,7 +67,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Deploy to Vercel
 
-This project is ready to deploy on Vercel with no configuration required.
+This project deploys to Vercel with no configuration required.
 
 1. Push to a GitHub repository
 2. Import the repo at [vercel.com/new](https://vercel.com/new)
@@ -73,47 +80,34 @@ This project is ready to deploy on Vercel with no configuration required.
 ```
 app/
   layout.tsx          # Root layout with header and footer
-  page.tsx            # Home page with feature overview
+  page.tsx            # Home page
   builder/
-    page.tsx          # Report builder — main orchestrator
+    page.tsx          # Report builder — step-by-step flow
 
 components/
   ReportMetaForm.tsx  # Title, project, client, date fields
-  SectionSelector.tsx # Toggle which sections to include
+  SectionSelector.tsx # Section selection checkboxes
   SectionForm.tsx     # Dynamic form per section with conditional fields
   EquipmentSelect.tsx # Equipment dropdown with autofill
-  SummaryTable.tsx    # Live summary of all section results
-  ExportButton.tsx    # Triggers .docx generation and download
+  SummaryTable.tsx    # Live summary table
+  ExportButton.tsx    # .docx generation and download
 
 lib/
-  types.ts            # Shared TypeScript interfaces
+  types.ts            # TypeScript interfaces
   buildDocument.ts    # docx assembly logic
 
 data/
-  sections.ts         # Mock section definitions with field schemas
-  equipment.ts        # Mock equipment list
+  sections.ts         # Section definitions with field schemas
+  equipment.ts        # Reference equipment list
 ```
 
 ---
 
 ## Out of Scope
 
-The following are intentionally excluded to keep this a focused POC:
-
 - Authentication and user management
 - Database or persistent storage
-- Multiple report dashboard
+- Multi-report dashboard
 - PDF export
 - Approval workflows
 - Audit history
-- Advanced template management
-- Cloud infrastructure beyond Vercel deployment
-
----
-
-## Notes
-
-- All sample data is generic and placeholder — no real client names, standards, or regulated content
-- Equipment and section data are defined in `data/` and easy to replace
-- The .docx export runs entirely client-side using the `docx` npm package
-- This codebase is reusable as a starting point for future proposal demos
