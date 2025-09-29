@@ -11,14 +11,14 @@ function getResult(sectionId: string, fields: Record<string, string | boolean>):
   if (result && typeof result === "string") return result;
   const condition = fields["seal_condition"];
   if (condition && typeof condition === "string") return condition;
-  return "—";
+  return "-";
 }
 
 function getConclusion(result: string): string {
   if (result === "Pass" || result === "Intact") return "No action required";
   if (result === "Needs Review" || result === "Degraded") return "Review recommended";
   if (result === "Fail" || result === "Damaged" || result === "Missing") return "Corrective action required";
-  return "—";
+  return "-";
 }
 
 export default function SummaryTable({ state, sectionDefs }: Props) {
@@ -32,7 +32,7 @@ export default function SummaryTable({ state, sectionDefs }: Props) {
       label: def?.label ?? id,
       result,
       conclusion: getConclusion(result),
-      equipment: eq ? `${eq.name} (${eq.model})` : "—",
+      equipment: eq ? `${eq.name} (${eq.model})` : "-",
     };
   });
 

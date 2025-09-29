@@ -26,7 +26,7 @@ export default function EquipmentSelect({ value, onChange }: Props) {
         onChange={(e) => handleChange(e.target.value)}
         className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
       >
-        <option value="">— None selected —</option>
+        <option value="">- None selected -</option>
         {EQUIPMENT_LIST.map((eq) => (
           <option key={eq.id} value={eq.id}>
             {eq.name} ({eq.model})

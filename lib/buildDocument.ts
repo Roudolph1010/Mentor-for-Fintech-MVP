@@ -60,7 +60,7 @@ function labelValue(label: string, value: string) {
   return new Paragraph({
     children: [
       new TextRun({ text: `${label}: `, bold: true, size: 22 }),
-      new TextRun({ text: value || "—", size: 22 }),
+      new TextRun({ text: value || "-", size: 22 }),
     ],
     spacing: { before: 40, after: 40 },
   });
@@ -69,14 +69,14 @@ function labelValue(label: string, value: string) {
 function getResult(fields: Record<string, string | boolean>): string {
   const r = fields["result"] ?? fields["seal_condition"];
   if (r && typeof r === "string") return r;
-  return "—";
+  return "-";
 }
 
 function getConclusion(result: string): string {
   if (result === "Pass" || result === "Intact") return "No action required";
   if (result === "Needs Review" || result === "Degraded") return "Review recommended";
   if (result === "Fail" || result === "Damaged" || result === "Missing") return "Corrective action required";
-  return "—";
+  return "-";
 }
 
 export async function buildDocument(
@@ -180,7 +180,7 @@ export async function buildDocument(
         cell(def?.label ?? id),
         cell(result),
         cell(getConclusion(result)),
-        cell(eq ? `${eq.name} (${eq.model})` : "—"),
+        cell(eq ? `${eq.name} (${eq.model})` : "-"),
       ],
     });
   });
