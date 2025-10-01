@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { ReportMeta } from "@/lib/types";
 
 interface Props {
@@ -8,8 +9,12 @@ interface Props {
 }
 
 export default function ReportMetaForm({ meta, onChange }: Props) {
+  const [local, setLocal] = useState<ReportMeta>(meta);
+
   function set(key: keyof ReportMeta, value: string) {
-    onChange({ ...meta, [key]: value });
+    const updated = { ...local, [key]: value };
+    setLocal(updated);
+    onChange(updated);
   }
 
   return (
@@ -24,9 +29,9 @@ export default function ReportMetaForm({ meta, onChange }: Props) {
           </label>
           <input
             type="text"
-            value={meta.title}
+            value={local.title}
             onChange={(e) => set("title", e.target.value)}
-            placeholder="e.g. Site Inspection Report — Q4 2025"
+            placeholder="e.g. Site Inspection Report Q4 2025"
             className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />
         </div>
@@ -36,7 +41,7 @@ export default function ReportMetaForm({ meta, onChange }: Props) {
           </label>
           <input
             type="text"
-            value={meta.projectName}
+            value={local.projectName}
             onChange={(e) => set("projectName", e.target.value)}
             placeholder="e.g. Project Alpha"
             className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -48,7 +53,7 @@ export default function ReportMetaForm({ meta, onChange }: Props) {
           </label>
           <input
             type="text"
-            value={meta.clientName}
+            value={local.clientName}
             onChange={(e) => set("clientName", e.target.value)}
             placeholder="e.g. Acme Corporation"
             className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -60,7 +65,7 @@ export default function ReportMetaForm({ meta, onChange }: Props) {
           </label>
           <input
             type="date"
-            value={meta.reportDate}
+            value={local.reportDate}
             onChange={(e) => set("reportDate", e.target.value)}
             className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           />

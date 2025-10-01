@@ -10,12 +10,10 @@ import SectionForm from "@/components/SectionForm";
 import SummaryTable from "@/components/SummaryTable";
 import ExportButton from "@/components/ExportButton";
 
-const today = new Date().toISOString().split("T")[0];
-
 const STEPS = ["Report Details", "Select Sections", "Fill Sections", "Summary & Export"];
 
 function emptyMeta(): ReportMeta {
-  return { title: "", projectName: "", clientName: "", reportDate: today };
+  return { title: "", projectName: "", clientName: "", reportDate: "" };
 }
 
 function emptySection(sectionId: string): SectionFormData {
@@ -29,6 +27,10 @@ export default function BuilderPage() {
   const [sectionData, setSectionData] = useState<Record<string, SectionFormData>>({});
 
   const state: ReportState = { meta, selectedSections, sectionData };
+
+  function handleMetaChange(updated: ReportMeta) {
+    setMeta(updated);
+  }
 
   function toggleSection(id: string) {
     if (selectedSections.includes(id)) {
@@ -102,7 +104,7 @@ export default function BuilderPage() {
       <div className="flex flex-col gap-6">
         {step === 0 && (
           <>
-            <ReportMetaForm meta={meta} onChange={setMeta} />
+            <ReportMetaForm meta={meta} onChange={handleMetaChange} />
             <div className="flex justify-end">
               <button
                 onClick={next}
